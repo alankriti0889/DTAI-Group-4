@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoltGuard – Early warning for society transformers</title>
+<style>
+:root{--bg:#f2f4f3;--surface:#fff;--ink:#12201f;--mute:#566664;--line:#d5dcda;--accent:#0b6b63;--accent-ink:#fff;--ok:#1f7a45;--warn:#b26a00;--bad:#b3261e;--r:#c0392b;--y:#c58a00;--b:#2563b0;--grid:#e3e8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1716;--surface:#16211f;--ink:#e6efed;--mute:#9bb0ac;--line:#2a3a37;--accent:#4cc7b8;--accent-ink:#06211e;--ok:#5fd18a;--warn:#f0b24a;--bad:#ff7a70;--r:#ff6b5e;--y:#f2c14e;--b:#6aa7ff;--grid:#22302d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1716;--surface:#16211f;--ink:#e6efed;--mute:#9bb0ac;--line:#2a3a37;--accent:#4cc7b8;--accent-ink:#06211e;--ok:#5fd18a;--warn:#f0b24a;--bad:#ff7a70;--r:#ff6b5e;--y:#f2c14e;--b:#6aa7ff;--grid:#22302d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.15;margin:0;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:21px;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+nav a{color:var(--mute);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{padding:28px 0 12px}
+.hero h1{font-size:clamp(32px,5.5vw,54px);max-width:16em;letter-spacing:-.01em}
+.hero p{max-width:40em;color:var(--mute);font-size:18px;margin:16px 0 0}
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:28px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.status{font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid currentColor;font-size:15px}
+.s-ok{color:var(--ok)}.s-warn{color:var(--warn)}.s-bad{color:var(--bad)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.read div{border-left:4px solid var(--c,var(--line));padding:2px 10px}
+.read small{color:var(--mute);display:block;font-size:13px}
+.read b{font:600 24px ui-monospace,Menlo,Consolas,monospace}
+.chart{width:100%;height:auto;display:block;background:var(--bg);border-radius:6px}
+.chart text{fill:var(--mute);font:11px system-ui,sans-serif}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ctrl span{color:var(--mute);font-size:14px;margin-right:4px}
+button{font:inherit;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.log{margin:14px 0 0;padding:0;list-style:none;font-size:14px;max-height:150px;overflow:auto;border-top:1px solid var(--line)}
+.log li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.log time{color:var(--mute);font-family:ui-monospace,monospace;flex:none}
+.note{color:var(--mute);font-size:13px;margin:8px 2px 0}
+section{padding:52px 0 8px}
+section h2{font-size:clamp(26px,4vw,34px);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.steps div{padding:20px;border-right:1px solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps h3{font-size:19px;margin-bottom:8px}
+.steps p,.rules p{margin:0;color:var(--mute);font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}th{font-weight:600}td:last-child{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.two h3{font-size:19px;margin-bottom:6px}.two p{margin:0 0 18px;color:var(--mute)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 32px;color:var(--mute);font-size:14px}
+@media(max-width:640px){.read{grid-template-columns:1fr 1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.steps div:last-child{border-bottom:0}nav a{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo"><i></i>VoltGuard</div><div><a href="#how">How it works</a><a href="#detects">What it detects</a><a href="#hardware">Hardware</a></div></nav>
+
+<header class="hero">
+<h1>Know about a voltage problem before your lifts and pumps do.</h1>
+<p>VoltGuard watches every phase of your society transformer around the clock, spots abnormal voltage early, and alerts your electrician before equipment is damaged or the power goes out.</p>
+</header>
+
+<div class="mon" aria-label="Live demo monitor">
+<div class="top"><strong>Transformer T1 · live demo</strong><span id="status" class="status s-ok">Normal</span></div>
+<div class="read">
+<div style="--c:var(--r)"><small>Phase R</small><b id="vr">230.0</b></div>
+<div style="--c:var(--y)"><small>Phase Y</small><b id="vy">230.0</b></div>
+<div style="--c:var(--b)"><small>Phase B</small><b id="vb">230.0</b></div>
+<div><small>Risk score</small><b id="risk">0</b></div>
+</div>
+<svg class="chart" id="chart" viewBox="0 0 640 210" role="img" aria-label="Voltage over the last 60 seconds"></svg>
+<div class="ctrl"><span>Simulate a fault:</span>
+<button data-m="normal" class="on">Normal</button><button data-m="over">Overvoltage</button><button data-m="under">Undervoltage</button><button data-m="sag">Sag on R</button><button data-m="imb">Phase imbalance</button><button data-m="flick">Fluctuation</button></div>
+<ul class="log" id="log" aria-live="polite"><li><time>--:--:--</time><span>No alerts yet. Pick a fault above to see how VoltGuard responds.</span></li></ul>
+<p class="note">Simulated data. The demo uses the same ±6% limits, imbalance check and variance check the real system applies to live readings.</p>
+</div>
+
+<section id="how"><h2>How it works</h2>
+<div class="steps">
+<div><h3>Measure</h3><p>A sensor unit on the transformer’s low-voltage side reads R, Y and B voltage every second.</p></div>
+<div><h3>Analyze</h3><p>Rules and an anomaly model compare each reading against limits and the transformer’s own normal behavior.</p></div>
+<div><h3>Alert</h3><p>SMS, WhatsApp or app alerts reach the society manager and electrician with the phase, the value and the time.</p></div>
+</div></section>
+
+<section id="detects"><h2>What it detects</h2>
+<div class="tbl"><table>
+<tr><th>Condition</th><th>Trigger</th><th>Why it matters</th></tr>
+<tr><td>Overvoltage</td><td>Above about 244 V on a 230 V phase</td><td>Overheats motors and burns out electronics</td></tr>
+<tr><td>Undervoltage</td><td>Below about 216 V</td><td>Stalls pumps and lifts, shortens compressor life</td></tr>
+<tr><td>Sag or swell</td><td>Brief drop or rise on one phase</td><td>Often the first sign of a loose joint or heavy load starting</td></tr>
+<tr><td>Phase imbalance</td><td>Phases differ by more than about 5%</td><td>Overloads one winding and trips the supply</td></tr>
+<tr><td>Fluctuation</td><td>High short-term variance</td><td>Flickering lights and resetting appliances</td></tr>
+</table></div></section>
+
+<section id="hardware"><h2>Built to be simple to install</h2>
+<div class="two">
+<div><h3>On site</h3><p>Voltage sensing module with an ESP32 or industrial gateway, connected over Wi-Fi or a 4G SIM. Readings are stored locally if the network drops and sent when it returns.</p>
+<h3>In the cloud</h3><p>MQTT ingestion, a time-series database, and the detection engine. Thresholds can be tuned for each transformer.</p></div>
+<div><h3>For your team</h3><p>A dashboard showing live voltage, history and every alert, plus notifications by SMS, WhatsApp, push and email.</p>
+<h3>Optional add-ons</h3><p>Current, temperature and frequency sensing for more accurate fault detection and overload warnings.</p></div>
+</div></section>
+</div>
+<footer><div class="wrap">VoltGuard · AI-based voltage monitoring for residential society transformers. This page is a concept demo.</div></footer>
+
+<script>
+(function(){
+var N=60,NOM=230,LO=NOM*.94,HI=NOM*1.06,H=[[],[],[]],mode='normal',left=0,active={},t0=Date.now();
+var cols=['var(--r)','var(--y)','var(--b)'],ids=['vr','vy','vb'],$=function(i){return document.getElementById(i)};
+function rnd(a){return (Math.random()-.5)*a}
+function gen(){
+var v=[NOM+rnd(3),NOM+rnd(3),NOM+rnd(3)];
+if(mode==='over')v=v.map(function(x){return x+17+rnd(3)});
+else if(mode==='under')v=v.map(function(x){return x-20+rnd(3)});
+else if(mode==='sag')v[0]-=32+rnd(4);
+else if(mode==='imb'){v[1]-=14;v[2]+=9}
+else if(mode==='flick')v=v.map(function(x){return x+rnd(26)});
+return v}
+function sd(a){var m=a.reduce(function(s,x){return s+x},0)/a.length;return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/a.length)}
+function alertOnce(k,msg,lvl){if(active[k])return;active[k]=1;
+var li=document.createElement('li'),tm=document.createElement('time'),sp=document.createElement('span');
+tm.textContent=new Date().toTimeString().slice(0,8);sp.textContent=msg;sp.className=lvl;
+li.appendChild(tm);li.appendChild(sp);var l=$('log');if(l.children.length===1&&l.children[0].textContent.indexOf('No alerts')>-1)l.innerHTML='';
+l.insertBefore(li,l.firstChild);while(l.children.length>8)l.removeChild(l.lastChild)}
+function tick(){
+if(left>0){left--;if(left===0){mode='normal';sel()}}
+var v=gen(),issues={},names=['R','Y','B'];
+v.forEach(function(x,i){H[i].push(x);if(H[i].length>N)H[i].shift();$(ids[i]).textContent=x.toFixed(1)});
+v.forEach(function(x,i){
+if(x>HI)issues['over'+i]=['Overvoltage on phase '+names[i]+': '+x.toFixed(0)+' V','s-bad'];
+else if(x<LO)issues['under'+i]=[(i===0&&mode==='sag'?'Sag':'Undervoltage')+' on phase '+names[i]+': '+x.toFixed(0)+' V','s-bad']});
+var mx=Math.max.apply(0,v),mn=Math.min.apply(0,v),avg=(v[0]+v[1]+v[2])/3;
+if((mx-mn)/avg>.05)issues.imb=['Phase imbalance of '+((mx-mn)/avg*100).toFixed(1)+'%','s-warn'];
+H.forEach(function(h,i){if(h.length>=10&&sd(h.slice(-10))>5)issues['flick'+i]=['Unstable voltage on phase '+names[i],'s-warn']});
+Object.keys(active).forEach(function(k){if(!issues[k])delete active[k]});
+var keys=Object.keys(issues);
+keys.forEach(function(k){alertOnce(k,issues[k][0],issues[k][1])});
+var s=$('status'),bad=keys.some(function(k){return issues[k][1]==='s-bad'});
+s.className='status '+(bad?'s-bad':keys.length?'s-warn':'s-ok');
+s.textContent=bad?'Alert sent':keys.length?'Warning':'Normal';
+var dev=Math.max(Math.abs(mx-NOM),Math.abs(mn-NOM));
+$('risk').textContent=Math.min(100,Math.round(dev/25*70+(mx-mn)/avg*100*3));
+draw()}
+function draw(){
+var W=640,Ht=210,p=34,lo=190,hi=270,s='';
+function y(v){return Ht-24-(v-lo)/(hi-lo)*(Ht-44)}
+[190,210,230,250,270].forEach(function(g){s+='<line x1="'+p+'" x2="'+(W-8)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--grid)"/><text x="2" y="'+(y(g)+4)+'">'+g+'</text>'});
+s+='<rect x="'+p+'" y="'+y(HI)+'" width="'+(W-p-8)+'" height="'+(y(LO)-y(HI))+'" fill="var(--ok)" opacity=".1"/>';
+s+='<line x1="'+p+'" x2="'+(W-8)+'" y1="'+y(HI)+'" y2="'+y(HI)+'" stroke="var(--bad)" stroke-dasharray="4 4"/><line x1="'+p+'" x2="'+(W-8)+'" y1="'+y(LO)+'" y2="'+y(LO)+'" stroke="var(--bad)" stroke-dasharray="4 4"/>';
+H.forEach(function(h,i){var pts=h.map(function(x,j){return (p+j*(W-p-8)/(N-1)).toFixed(1)+','+y(Math.max(lo,Math.min(hi,x))).toFixed(1)}).join(' ');
+s+='<polyline fill="none" stroke="'+cols[i]+'" stroke-width="2" points="'+pts+'"/>'});
+s+='<text x="'+p+'" y="'+(Ht-6)+'">60 s ago</text><text x="'+(W-40)+'" y="'+(Ht-6)+'">now</text>';
+$('chart').innerHTML=s}
+function sel(){document.querySelectorAll('.ctrl button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)})}
+document.querySelectorAll('.ctrl button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;left=mode==='normal'?0:14;sel()})});
+for(var i=0;i<N;i++){var v=gen();H.forEach(function(h,k){h.push(v[k])})}
+draw();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
