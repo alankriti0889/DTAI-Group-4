@@ -99,10 +99,10 @@ Demo link: _add your link here_
 
 | # | Name | Role | Google Drive Link |
 |---|------|------|-------------------|
-| 1 | _Member name_ | _Role_ | _paste Google Drive link here_ |
-| 2 | _Member name_ | _Role_ | _paste Google Drive link here_ |
-| 3 | _Member name_ | _Role_ | _paste Google Drive link here_ |
-| 4 | _Member name_ | _Role_ | _paste Google Drive link here_ |
+| 1 | Aaradhya Sharma | 2026BTech001 | https://drive.google.com/drive/folders/1suqBWluUp6IzqHWHDqU6-d1o_Mqg3Gms |
+| 2 | Alankriti Jain | 2026BTech006 | https://drive.google.com/drive/folders/1suqBWluUp6IzqHWHDqU6-d1o_Mqg3Gms |
+| 3 | Yashvardhan Singh Rathore | 2026BTech057 | https://drive.google.com/drive/folders/1suqBWluUp6IzqHWHDqU6-d1o_Mqg3Gms |
+| 4 | Yashvi Verma | 2026BTech058 | https://drive.google.com/drive/folders/1suqBWluUp6IzqHWHDqU6-d1o_Mqg3Gms |
 
 **Project folder (shared):** _paste Google Drive link here_
 
